@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Closest Facility</title>
+
+  <link rel="icon" href="SmartRoutes-Route-Planning.webp">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://js.arcgis.com/4.10/esri/css/main.css" />
+  <script src="https://js.arcgis.com/4.10/"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <h1>🚗 Best Route</h1>
+    <div class="nav-controls">
+        <select id="basemapToggle" title="اختر نوع الخريطة">
+            <option value="streets-navigation-vector" selected>🗺️ شوارع</option>
+            <option value="satellite">🛰️ قمر صناعي</option>
+            <option value="topo-vector">⛰️ تضاريس</option>
+        </select>
+        
+        <button id="trafficToggle" title="تبديل المرور">🚦</button>
+        
+        <span id="weatherInfo" class="weather-info" title="الطقس الحالي">🌡️</span>
+        
+        <div class="nav-buttons">
+            <button onclick="toggleNovigat()" id="navButton">🧭 الاتجاهات</button>
+        </div>
+    </div>
+    <div id="info"></div> 
+
+    <div class="novigat left-panel" id="novigat">
+      <p><strong>📌 نقاط التوقف:</strong></p>
+      <div id="stopsContainer">
+          <button id="addStopBtn" title="أضف نقطة توقف جديدة">➕ إضافة توقف</button>
+          <p class="stop-msg">اضغط على الخريطة لتحديد النقاط. النقر بعد النقطة الثانية سيضيف توقف.</p>
+      </div>
+      <hr style="border-top: 1px solid #ddd; margin: 10px 0;">
+      <p><strong>📋 قائمة الاتجاهات:</strong></p>
+      <div id="directions">
+          <p style="padding: 15px; text-align: center; color: #666;">
+              ابدأ بتحديد نقطتي البداية والنهاية.
+          </p>
+      </div>
+      <button id="downloadBtn">⬇️ تحميل الاتجاهات</button>
+    </div>
+  </header>
+
+  <div id="viewDiv"></div>
+
+  <div class="start-msg" id="startMsg">
+    🗺️ اضغط على الخريطة لتحديد نقطة البداية 🚩<br />
+    ثم اختر الوجهة لمعرفة أسرع طريق.
+  </div>
+
+  <div class="loader-container" id="loader">
+      <div class="loader-circle"></div>
+      <p class="loader-text">جاري حساب المسار...</p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <button id="resetBtn" title="إعادة التعيين">↻</button>
+
+  <div id="miniMap"></div>
+</body>
+</html>

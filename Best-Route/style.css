@@ -1,0 +1,340 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+body {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  overflow: hidden;
+  transition: background 0.4s;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  background: rgba(25, 25, 40, 0.6);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+.navbar h1 {
+  color: #7fa8ff;
+  font-size: 22px;
+  font-weight: 700;
+}
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+.nav-controls select,
+.nav-controls button,
+.weather-info {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+.nav-controls select {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 7px 10px;
+}
+
+.nav-buttons button {
+  padding: 9px 18px;
+  background: linear-gradient(135deg, #5b7fff, #7fa8ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+}
+.nav-buttons button:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.novigat {
+  position: fixed;
+  top: 80px;
+  right: 25px;
+  width: 300px;
+  height: 440px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+  padding: 18px;
+  transform: translateX(130%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 999;
+}
+.novigat.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+.novigat::-webkit-scrollbar {
+  width: 6px;
+}
+.novigat::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 8px;
+}
+
+#info {
+  color: #a7b8ff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  margin-left: 15px;
+}
+
+#directions ul {
+  list-style: none;
+  padding: 0;
+}
+#directions li {
+  position: relative;
+  background: #f9faff;
+  margin-bottom: 10px;
+  padding: 10px 12px 10px 35px; 
+  border-radius: 10px;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  border-left: 4px solid #7fa8ff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+/* 2. تحسين الأيقونات */
+#directions li i {
+  position: absolute;
+  left: 10px; 
+  top: 10px;
+  color: #446dff;
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+}
+/* إخفاء النقطة القديمة */
+#directions li::before {
+  content: none; 
+}
+#directions li:hover {
+  background: #e0ebff;
+  border-left-color: #446dff;
+}
+
+#downloadBtn {
+  margin-top: 15px;
+  width: 100%;
+  background: #446dff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#downloadBtn:hover {
+  transform: translateY(-2px);
+  background: #325dff; /* تصحيح الترتيب ليكون أفضل */
+}
+
+#viewDiv {
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+}
+
+.esri-search {
+  margin: 80px auto 0 auto;
+  display: block;
+  width: 330px !important;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 22px 28px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  color: #333;
+  font-weight: 600;
+  font-size: 15px;
+  animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 3. مؤشر التحميل الدائري المخصص */
+.loader-container {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 9999;
+}
+.loader-circle {
+    border: 5px solid #ddd;
+    border-top: 5px solid #446dff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px auto;
+}
+.loader-text {
+    color: #446dff;
+    font-weight: 700;
+    font-size: 16px;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* نهاية مؤشر التحميل المخصص */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 10000;
+  font-size: 14px;
+}
+.toast.show {
+  opacity: 1;
+  bottom: 35px;
+}
+
+#resetBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #ff5b5b;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 91, 91, 0.4);
+  transition: all 0.3s;
+}
+#resetBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 91, 91, 0.6);
+}
+.left-panel {
+  left: 25px;
+  right: auto;
+  transform: translateX(-130%);
+}
+.left-panel.active {
+  transform: translateX(0);
+}
+
+#miniMap {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  width: 180px;
+  height: 120px;
+  border: 2px solid #446dff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+/* تنسيق أيقونة الطقس */
+.weather-info {
+    cursor: default !important;
+}
+/* تنسيق زر إضافة التوقفات */
+#stopsContainer {
+    text-align: center;
+    padding-bottom: 10px;
+}
+#addStopBtn {
+    width: 100%;
+    padding: 10px;
+    background: #00bcd4; /* لون جديد مميز */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+#addStopBtn:hover {
+    background: #0097a7;
+    transform: translateY(-1px);
+}
+.stop-msg {
+    font-size: 12px;
+    color: #888;
+    padding: 5px 0;
+}
+/* تنسيق العناصر التي تمثل نقاط التوقف (للعرض فقط) */
+.stop-item {
+    font-size: 13px;
+    padding: 5px;
+    margin: 5px 0;
+    background: #f0f0f0;
+    border-radius: 4px;
+    text-align: right;
+    border-right: 3px solid #00bcd4;
+    direction: ltr; /* لعرض الإحداثيات بشكل صحيح */
+}
